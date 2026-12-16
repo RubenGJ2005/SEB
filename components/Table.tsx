@@ -1,7 +1,10 @@
-import { Paper, Table, TableRow, TableCell, TableBody, TableHead } from '@mui/material';
+import { Paper, Table, TableRow, TableCell, TableBody, TableHead, Dialog, DialogContent, IconButton } from '@mui/material';
 import styles from '@/app/styles/Home.module.css'
+import { useState } from 'react';
+import Image from 'next/image';
 
 type BookRow = {
+  imagen?: string;
   titulo: string;
   autores: string[];
   editorial: string;
@@ -10,12 +13,19 @@ type BookRow = {
   cantidad: number;
 };
 
+type selectedBooks = {
+  src: string;
+  alt: string;
+}
+
 export default function BookTable({ data }: { data: BookRow[] }) {
+  //const [selectedBook, setSelectedBook] = useState(selected: selectedBooks)
   return (
     <Paper sx={{ height: '88vh', width: '75vw', overflow: 'scroll', marginTop:'0px', border: '2px solid rgba(104, 36, 68, 0.5)',borderRadius:'0px' }} className={styles.base}>
       <Table className="overflow-scroll " stickyHeader>
         <TableHead>
           <TableRow>
+            <TableCell variant='head'>{'Imagen'}</TableCell>
             <TableCell variant='head'>{`Título`}</TableCell>
             <TableCell variant='head'>{`Autor (es)`}</TableCell>
             <TableCell variant='head'>{`Editorial`}</TableCell>
@@ -27,6 +37,15 @@ export default function BookTable({ data }: { data: BookRow[] }) {
         <TableBody>
           {data.map((item: BookRow, index: number) => (
             <TableRow key={index} className=' hover:bg-gray-100 hover:font-extrabold' sx={{borderbottom:'1px solid #682444'}}>
+              <TableCell sx={{textWrap:'wrap', wordWrap: 'break-word'}}>
+                <Image
+                src={`${item.imagen}`}
+                alt="xd"
+                width={90}
+                height={285}
+                style={{'borderRadius':'3px'}}
+              />
+              </TableCell>
               <TableCell sx={{textWrap:'wrap', wordWrap:'break-word'}}>{item.titulo}</TableCell>
               <TableCell sx={{textWrap:'wrap', wordWrap:'break-word'}}>{item.autores.join(', ')}</TableCell>
               <TableCell sx={{textWrap:'wrap', wordWrap:'break-word'}}>{item.editorial}</TableCell>
