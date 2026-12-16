@@ -8,7 +8,7 @@ type BookRow = {
   titulo: string;
   autores: string[];
   editorial: string;
-  anio: number;
+  anio?: number | null;
   generos: string[];
   cantidad: number;
 };

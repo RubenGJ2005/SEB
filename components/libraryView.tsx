@@ -5,10 +5,11 @@ import BookTable from '@/components/Table';
 import Cards from "./Cards";
 
 export type BookRow = {
+    imagen?: string;
     titulo: string;
     autores: string[];
     editorial: string;
-    anio: number;
+    anio?: number | null;
     generos: string[];
     cantidad: number;
 }
