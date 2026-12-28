@@ -2,6 +2,7 @@ import { Paper, Table, TableRow, TableCell, TableBody, TableHead, Dialog, Dialog
 import styles from '@/app/styles/Home.module.css'
 import { useState } from 'react';
 import Image from 'next/image';
+import Loading from '@/app/assets/Loading_icon.gif'
 
 type BookRow = {
   imagen?: string;
@@ -21,7 +22,7 @@ type selectedBooks = {
 export default function BookTable({ data }: { data: BookRow[] }) {
   //const [selectedBook, setSelectedBook] = useState(selected: selectedBooks)
   return (
-    <Paper sx={{ height: '88vh', width: '75vw', overflow: 'scroll', marginTop:'0px', border: '2px solid rgba(104, 36, 68, 0.5)',borderRadius:'0px' }} className={styles.base}>
+    <Paper sx={{ height: '75vh', width: '75vw', overflow: 'scroll', marginTop:'0px', border: '2px solid rgba(104, 36, 68, 0.5)',borderRadius:'0px' }} className={styles.base}>
       <Table className="overflow-scroll " stickyHeader>
         <TableHead>
           <TableRow>
@@ -38,13 +39,25 @@ export default function BookTable({ data }: { data: BookRow[] }) {
           {data.map((item: BookRow, index: number) => (
             <TableRow key={index} className=' hover:bg-gray-100 hover:font-extrabold' sx={{borderbottom:'1px solid #682444'}}>
               <TableCell sx={{textWrap:'wrap', wordWrap: 'break-word'}}>
-                <Image
-                src={`${item.imagen}`}
-                alt="xd"
-                width={90}
-                height={285}
-                style={{'borderRadius':'3px'}}
-              />
+              <div className={styles.hoverContainer}>
+                <Image 
+                  src={`${item.imagen}`}
+                  alt="xd"
+                  width={90}
+                  height={285}
+                  style={{'borderRadius':'3px'}}
+                  placeholder="empty"
+                />  
+{/*                 <div className={styles.hoverImage}>
+                  <Image 
+                    src={`${item.imagen}`}
+                    alt="xd"
+                    width={800}
+                    height={1900}
+                    style={{'borderRadius':'3px'}}
+                  />                
+                </div> */}
+              </div>  
               </TableCell>
               <TableCell sx={{textWrap:'wrap', wordWrap:'break-word'}}>{item.titulo}</TableCell>
               <TableCell sx={{textWrap:'wrap', wordWrap:'break-word'}}>{item.autores.join(', ')}</TableCell>

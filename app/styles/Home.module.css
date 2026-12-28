@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 .base::-webkit-scrollbar-track{
     color: var(--color-guinda);
 }
@@ -13,4 +15,13 @@
   background-color: var(--border);
   border: 6px solid var(--outer);
   border-radius: 100px;
+}
+
+.hoverContainer{
+
+}
+
+.hoverImage{
+  display: none;
+  position: absolute;
 }

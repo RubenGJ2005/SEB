@@ -13,6 +13,8 @@ export default function Footer(){
         <p className="text-sm text-zinc-600">
             © Servicios Bibliotecarios. Todos los derechos reservados. ({getCurrentYear()})
         </p>
+        {/*
+        
         <nav className="mt-2 flex space-x-10">
             <Link href="/about" className="text-gray-500 hover:text-gray-400">
             Privacidad
@@ -24,6 +26,8 @@ export default function Footer(){
             Contacto
             </Link>
         </nav>
+        
+        */}
         </div>
         </footer>
     )
