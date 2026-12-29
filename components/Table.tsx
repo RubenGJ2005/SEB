@@ -1,5 +1,6 @@
 import { Paper, Table, TableRow, TableCell, TableBody, TableHead, Dialog, DialogContent, IconButton } from '@mui/material';
-import styles from '@/app/styles/Home.module.css'
+import CloseIcon from '@mui/icons-material/Close';
+import styles from '@/app/styles/Home.module.css';
 import { useState } from 'react';
 import Image from 'next/image';
 import Loading from '@/app/assets/Loading_icon.gif'
@@ -21,7 +22,9 @@ type selectedBooks = {
 
 export default function BookTable({ data }: { data: BookRow[] }) {
   //const [selectedBook, setSelectedBook] = useState(selected: selectedBooks)
+  const [imagenAmpliada, setImagenAmpliada] =useState<string | null>(null);
   return (
+    <>
     <Paper sx={{ height: '75vh', width: '75vw', overflow: 'scroll', marginTop:'0px', border: '2px solid rgba(104, 36, 68, 0.5)',borderRadius:'0px' }} className={styles.base}>
       <Table className="overflow-scroll " stickyHeader>
         <TableHead>
@@ -45,7 +48,8 @@ export default function BookTable({ data }: { data: BookRow[] }) {
                   alt="xd"
                   width={90}
                   height={285}
-                  style={{'borderRadius':'3px'}}
+                  onClick={() => setImagenAmpliada(item.imagen || '')}
+                  style={{'borderRadius':'3px', cursor:'pointer'}}
                   placeholder="empty"
                 />  
 {/*                 <div className={styles.hoverImage}>
@@ -70,5 +74,37 @@ export default function BookTable({ data }: { data: BookRow[] }) {
         </TableBody>
       </Table>
     </Paper>
+    <Dialog open={Boolean(imagenAmpliada)}
+    onClose={() => setImagenAmpliada(null)}
+    maxWidth="md">
+    <DialogContent sx={{position: 'relative', p:1, bgcolor: 'background.paper'}}>
+      <IconButton onClick={() => setImagenAmpliada(null)}
+      sx={{
+        position: 'absolute',
+        right: 8,
+        top: 8,
+        bgcolor: 'rgba(255, 255, 255, 0.8',
+        '&:hover': { bgcolor: 'rgba(255, 255, 255, 1'},
+      }}
+      >
+        <CloseIcon />
+        </IconButton>
+
+        {imagenAmpliada && (
+          <img
+          src={imagenAmpliada}
+          alt="portada ampliada"
+          style={{
+            maxWidth: '100%',
+            maxHeight: '85vh',
+            display: 'block',
+            margin: '0 auto',
+          }}
+          />
+        )}
+        </DialogContent>
+        </Dialog>
+    </>
   );
+
 }
